@@ -6,15 +6,16 @@
   width: 100%;
   box-sizing: border-box;
   background-color: #ffffff;
+  font-family: 'Poppins', sans-serif;
 }
 
 .seguridad-container {
-  max-width: 1200px; /* Ampliado para acomodar tarjetas más grandes */
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* --- 1. SECCIÓN PRODUCTOS PRINCIPALES --- */
+/* --- 1. SECCIÓN PRODUCTOS PRINCIPALES (CON EFECTO HOVER DE OJITO) --- */
 .seguridad-main-products {
   padding: 60px 0;
   background-color: #ffffff;
@@ -23,30 +24,30 @@
 .products-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 40px; /* Incrementado para mejor separación entre tarjetas */
+  gap: 40px;
   justify-content: center;
-  max-width: 950px; /* Ampliado de 800px a 950px */
+  max-width: 950px;
   margin: 0 auto;
 }
 
-.product-card {
+.product-card.principal-card {
   position: relative;
-  border-radius: 12px; /* Bordes ligeramente más suaves */
+  border-radius: 12px;
   overflow: hidden;
-  height: 320px; /* Aumentado de 240px a 320px */
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  height: 320px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   user-select: none;
-  -webkit-user-select: none;
+  background-color: #ffffff;
 }
 
-.product-card:hover {
-  transform: translateY(-8px) scale(1.02); /* Efecto de elevación más pronunciado */
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+.product-card.principal-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(0, 65, 107, 0.15);
 }
 
-.product-card img {
+.product-card.principal-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -54,46 +55,95 @@
   transition: transform 0.4s ease;
 }
 
-.product-card:hover img {
-  transform: scale(1.05); /* Zoom sutil a la imagen al pasar el cursor */
+.product-card.principal-card:hover img {
+  transform: scale(1.06);
 }
 
-.card-overlay {
+/* Estado inicial: limpio (sin azul ni texto visible) */
+.card-overlay-hover {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.35); /* Capa oscura para legibilidad del texto */
+  background: transparent;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px;
+  padding: 30px;
   box-sizing: border-box;
-  pointer-events: none; /* Permite que el clic atraviese al contenedor */
+  transition: background 0.35s ease;
+  pointer-events: none;
 }
 
-.product-card .card-overlay h3 {
+.card-overlay-hover h3,
+.card-eye-icon,
+.card-overlay-line {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.card-overlay-hover h3 {
   color: #ffffff;
-  font-size: 1.6rem; /* Aumentado de 1.3rem a 1.6rem */
+  font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: 1.2px;
   margin: 0;
   line-height: 1.2;
-  pointer-events: none; /* Evita interferencias en el evento de clic */
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transform: translateY(10px);
 }
 
-/* --- 2. SECCIÓN SOLUCIONES PARA INDUSTRIAS --- */
+/* Estado al hacer hover en las tarjetas principales */
+.product-card.principal-card:hover .card-overlay-hover {
+  background: rgba(11, 37, 69, 0.82); /* Tinte azul corporativo */
+}
+
+.product-card.principal-card:hover .card-overlay-hover h3,
+.product-card.principal-card:hover .card-eye-icon,
+.product-card.principal-card:hover .card-overlay-line {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Ícono del ojo rojo */
+.card-eye-icon {
+  width: 44px;
+  height: 44px;
+  color: #b12028;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.card-eye-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+/* Línea roja separadora */
+.card-overlay-line {
+  width: 55px;
+  height: 3.5px;
+  background-color: #b12028;
+  margin-bottom: 12px;
+  border-radius: 2px;
+}
+
+/* --- 2. SECCIÓN SOLUCIONES PARA INDUSTRIAS ( IMÁGENES NÍTIDAS A TODO COLOR ) --- */
 .seguridad-industrias-section {
-  background-color: #f5f6f8; /* Fondo gris claro */
+  background-color: #f5f6f8;
   padding: 60px 0 80px 0;
 }
 
 .industrias-title {
-  color: #031b2f;
-  font-size: 2rem; /* Aumentado de 1.8rem a 2rem */
+  color: #00416B;
+  font-size: 2rem;
   font-weight: 800;
   margin-bottom: 8px;
 }
@@ -101,7 +151,7 @@
 .red-divider {
   width: 160px;
   height: 3px;
-  background-color: #b31a1a;
+  background-color: #b12028;
   margin-bottom: 40px;
 }
 
@@ -115,12 +165,11 @@
   position: relative;
   border-radius: 10px;
   overflow: hidden;
-  height: 240px; /* Aumentado de 200px a 240px */
+  height: 240px;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   user-select: none;
-  -webkit-user-select: none;
 }
 
 .industria-card:hover {
@@ -133,19 +182,40 @@
   height: 100%;
   object-fit: cover;
   pointer-events: none;
+  transition: transform 0.4s ease;
 }
 
-.industria-card .card-overlay {
-  pointer-events: none;
+.industria-card:hover img {
+  transform: scale(1.06);
 }
 
-.industria-card .card-overlay h4 {
+/* Overlay sutil solo en la parte inferior para que resalte la letra, sin teñir toda la foto de azul */
+.industria-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px 20px 20px 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  transition: background 0.3s ease;
+}
+
+.industria-card:hover .industria-overlay {
+  background: linear-gradient(to top, rgba(0, 65, 107, 0.85), transparent);
+}
+
+.industria-overlay h4 {
   color: #ffffff;
-  font-size: 1.25rem; /* Aumentado de 1.1rem a 1.25rem */
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 1px;
   margin: 0;
-  pointer-events: none;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 /* --- 3. BANNER PROMOCIONAL INFERIOR --- */
@@ -160,13 +230,26 @@
   position: relative;
 }
 
+.seguridad-promo-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(11, 37, 69, 0.8), transparent);
+  z-index: 1;
+}
+
 .promo-content {
   width: 100%;
+  position: relative;
+  z-index: 2;
 }
 
 .promo-text h2 {
   color: #ffffff;
-  font-size: 2.2rem; /* Aumentado levemente para guardar proporción */
+  font-size: 2.2rem;
   font-weight: 800;
   line-height: 1.25;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
@@ -182,8 +265,8 @@
     max-width: 450px;
   }
 
-  .product-card {
-    height: 260px; /* Altura ajustada para pantallas reducidas */
+  .product-card.principal-card {
+    height: 260px;
   }
 
   .industrias-grid-3 {
@@ -199,6 +282,11 @@
   .promo-text h2 {
     font-size: 1.6rem;
     text-align: center;
+  }
+
+  .seguridad-promo-banner::before {
+    width: 100%;
+    background: rgba(11, 37, 69, 0.7);
   }
 
   .industrias-title {

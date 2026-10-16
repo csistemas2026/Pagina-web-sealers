@@ -90,7 +90,7 @@ function Section7() {
                 </div>
 
                 {/* Botón de acción inferior */}
-                <a href="#" className="industry-btn">
+                <a href="/categorias" className="industry-btn">
                     DESCUBRE TU SOLUCIÓN DE SEGURIDAD <i className="fa-solid fa-chevron-right"></i>
                 </a>
 

@@ -1,44 +1,29 @@
 /* src/styles/producto/prodetalles.css */
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 /* --- CONTENEDOR GENERAL --- */
 .detalle-page-container {
   width: 100%;
-  background-color: #ffffff;
-  font-family: Arial, sans-serif;
-  padding-bottom: 80px;
-}
-
-/* --- BANNER HERO SUPERIOR --- */
-.contacto-hero {
-  position: relative;
-  width: 100%;
-  height: 220px;
-  background: #031b2f;
+  min-height: 100vh;
+  height: auto;     
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  padding: 0 0 1px 0; 
+  font-family: 'Poppins', sans-serif;
 }
 
-.contacto-overlay {
-  text-align: center;
-  padding: 0 20px;
-}
-
-.contacto-title {
-  color: #ffffff;
-  font-size: 32px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-/* --- BOTÓN DE RETROCESO --- */
+/* --- BOTÓN DE RETROCESO CORREGIDO --- */
 .detalle-back-container {
+  width: 100%;
   max-width: 1450px;
-  margin: 25px auto -15px auto;
+  margin: 25px auto -15px auto; 
   padding: 0 40px;
   display: flex;
+  justify-content: flex-start;
   align-items: center;
+  box-sizing: border-box;
 }
 
 .btn-back {
@@ -46,7 +31,7 @@
   align-items: center;
   gap: 10px;
   background-color: #ffffff;
-  color: #0b2545;
+  color: #00416B;
   border: 1.5px solid #e2e8f0;
   padding: 10px 20px;
   border-radius: 30px;
@@ -103,7 +88,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden; /* Importante para que el zoom no desborde la caja */
+  overflow: hidden; 
 }
 
 .detalle-main-img-box img {
@@ -137,38 +122,45 @@
 }
 
 .detalle-dots .dot.active {
-  background-color: #0b2545;
+  background-color: #00416b;
 }
 
 /* --- COLUMNA DERECHA: INFORMACIÓN --- */
 .detalle-info-section {
   flex: 1.3;
-  text-align: left;
+  text-align: center;
   width: 100%;
 }
 
 .detalle-category {
-  color: #b91c1c;
+  color: #b12028;
   font-weight: bold;
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  text-align: center;
+  margin-top: 10px;
 }
 
 .detalle-title {
-  color: #0b2545;
+  color: #00416b;
   font-size: 1.62rem;
   font-weight: bold;
-  margin-top: 8px;
+  margin-top: -5px;
   margin-bottom: 15px;
+  text-align: center;
 }
 
 .detalle-desc {
-  color: #475569;
-  font-size: 0.9rem;
+  color: #666;
+  font-size: 0.95rem;
   line-height: 1.6;
-  margin-bottom: 30px;
+  margin-top: 20px;
+  margin-bottom: 20px;
   white-space: pre-line;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* --- ESPECIFICACIONES ORDENADAS --- */
@@ -177,6 +169,7 @@
   flex-direction: column;
   gap: 14px;
   margin-bottom: 25px;
+  width: 100%;
 }
 
 .spec-row {
@@ -184,42 +177,50 @@
   border: 1.5px solid #94a3b8;
   border-radius: 6px;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .spec-label {
   padding: 14px 18px;
-  width: 180px;
+  width: 190px;
+  min-width: 190px;
   font-weight: bold;
   font-size: 0.9rem;
   line-height: 1.4;
   display: flex;
   align-items: center;
   box-sizing: border-box;
+  text-align: left;
 }
 
 .spec-label.dark {
-  background-color: #0b2545;
+  background-color: #00416B;
   color: #ffffff;
 }
 
 .spec-value {
   padding: 14px 18px;
-  color: #334155;
+  color: #666;
   font-size: 0.9rem;
   line-height: 1.5;
   background-color: #ffffff;
   flex: 1;
   display: flex;
   align-items: center;
+  text-align: left; /* Alinea todo el texto hacia la izquierda de forma ordenada */
+  justify-content: flex-start; /* Evita que los elementos se centren horizontalmente */
   white-space: pre-line;
+  box-sizing: border-box;
 }
 
 /* --- COMPARTIR --- */
 .detalle-share {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 18px;
-  color: #64748b;
+  color: #666;
   font-size: 0.96rem;
   margin-top: 20px;
 }
@@ -234,7 +235,7 @@
   border: none;
   cursor: pointer;
   font-weight: bold;
-  color: #475569;
+  color: #666;
   font-size: 1.08rem;
   transition: color 0.2s;
 }
@@ -306,6 +307,7 @@
   gap: 12px;
   transition: background-color 0.2s, transform 0.2s;
   height: 72px;
+  font-family: 'Poppins', sans-serif;
 }
 
 .btn-cotizar-card:hover {
@@ -331,7 +333,7 @@
 
 /* BLOQUE 3: BOTÓN ROJO DE FICHA TÉCNICA */
 .btn-ficha-card {
-  background-color: #b91c1c;
+  background-color: #b12028;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -344,6 +346,7 @@
   gap: 12px;
   transition: background-color 0.2s, transform 0.2s;
   height: 72px;
+  font-family: 'Poppins', sans-serif;
 }
 
 .btn-ficha-card:hover {
@@ -367,7 +370,10 @@
   height: 20px;
 }
 
-/* --- SECCIÓN RECOMENDADOS --- */
+/* ==========================================================================
+   SECCIÓN RECOMENDADOS (DISEÑO MEJORADO Y FONDO BLANCO PURO)
+   ========================================================================== */
+
 .recomendados-section {
   padding: 60px 20px 40px 20px;
   background-color: #ffffff;
@@ -381,7 +387,7 @@
 }
 
 .recomendados-titulo {
-  color: #0b2545;
+  color: #00416B;
   font-size: 1.92rem;
   font-weight: bold;
   position: relative;
@@ -396,67 +402,68 @@
   bottom: -10px;
   width: 220px;
   height: 4px;
-  background-color: #b91c1c;
+  background-color: #B12028;
   border-radius: 2px;
 }
 
 .recomendados-grid {
   display: flex;
-  gap: 20px;
-  justify-content: space-between;
-  flex-wrap: nowrap;
+  gap: 22px;
+  justify-content: center;
+  flex-wrap: wrap;
   width: 100%;
   box-sizing: border-box;
 }
 
 .recomendado-card {
-  background-color: #ffffff;
+  background: #ffffff;
   border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  padding: 15px;
-  flex: 0 1 220px;
-  max-width: 240px;
-  min-width: 180px;
+  border-radius: 14px;
+  padding: 16px;
+  flex: 0 1 240px;
+  max-width: 260px;
+  min-width: 210px;
   text-align: center;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
   cursor: pointer;
   box-sizing: border-box;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.recomendado-card.volteando {
+  transform: rotateY(90deg) scale(0.92);
+  opacity: 0.2;
 }
 
 .recomendado-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  border-color: #0b2545;
+  transform: translateY(-6px);
+  border-color: #00416B;
+  box-shadow: 0 10px 20px rgba(0, 65, 107, 0.1);
 }
 
 .recomendado-img-box {
   width: 100%;
-  height: 160px;
+  height: 180px;
   display: flex;
   justify-content: center;
   align-items: center;
   margin-bottom: 12px;
-  background-color: #f8fafc;
-  border-radius: 6px;
+  background-color: #ffffff; /* Fondo blanco puro garantizado */
+  border-radius: 8px;
   overflow: hidden;
   position: relative;
 }
-
-/* --- ANIMACIÓN DE FLOTAR PARA RECOMENDADOS --- */
 
 .recomendado-img-box img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  animation: flotarImagen 4s ease-in-out infinite;
   transition: transform 0.3s ease;
 }
 
-/* Pausa el flote y hace zoom elegante al pasar el mouse por la tarjeta */
 .recomendado-card:hover .recomendado-img-box img {
   transform: scale(1.08);
-  animation-play-state: paused;
 }
 
 .recomendado-sub {
@@ -468,7 +475,7 @@
 }
 
 .recomendado-nombre {
-  color: #0b2545;
+  color: #00416B;
   font-size: 1.02rem;
   font-weight: bold;
   margin: 0;
@@ -530,7 +537,12 @@
   .recomendados-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .recomendado-card {
+    flex: unset;
+    max-width: 100%;
   }
 }
 

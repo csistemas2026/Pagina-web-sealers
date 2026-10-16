@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Banner from '../../components/Banner';
+import Boletin from '../../components/Boletin.jsx';
 import '../../styles/producto/main.css';
 import { baseDeDatosCategorias, solucionesSecundarias } from '../../data/productosData';
 
@@ -93,7 +94,9 @@ function Main() {
                   <img src={item.img} alt={item.title} />
                   
                   <div className="main-card-overlay">
-                    <div className="eye-icon">👁</div>
+                    <div className="eye-icon">
+                    <i className="fa-solid fa-eye"></i>
+                  </div>
                     <span className="main-card-cat">{item.category}</span>
                     <h3 className="main-card-title">{item.title}</h3>
                   </div>
@@ -158,6 +161,8 @@ function Main() {
           ))}
         </div>
       </section>
+
+      <Boletin />
 
     </div>
   );

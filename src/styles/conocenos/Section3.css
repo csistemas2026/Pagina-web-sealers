@@ -1,5 +1,7 @@
 /* src/styles/conocenos/Section3.css */
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 .section3-mission {
   /* Fondo con transición suave */
   background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), 
@@ -17,6 +19,9 @@
   box-sizing: border-box;
   overflow-x: hidden;
   
+  /* Fuente Poppins aplicada globalmente a la sección */
+  font-family: 'Poppins', sans-serif;
+
   /* Animación de entrada suave */
   animation: fadeInSection 1.2s ease-out;
 }
@@ -50,7 +55,7 @@
 .line-red {
   width: 80px;
   height: 5px;
-  background: #d32f2f;
+  background: #B12028;
   margin: 0 auto 30px;
   border-radius: 2px;
 }

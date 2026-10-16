@@ -1,16 +1,19 @@
 /* src/styles/conocenos/Section2.css */
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 .section2-container {
   padding: 150px 20px 100px 20px; 
   text-align: center;
   width: 100%;
   box-sizing: border-box;
   overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
 }
 
 .section2-title {
   margin-bottom: 80px;
-  color: #003366;
+  color: #00416B;
   font-size: 3rem;
   font-weight: 700;
   position: relative;
@@ -23,7 +26,7 @@
   width: 100%;
   max-width: 350px;
   height: 4px;
-  background-color: #ff3b30;
+  background-color: #B12028;
   border-radius: 5px;
 }
 
@@ -63,28 +66,28 @@
 .circle {
   width: 20px;
   height: 20px;
-  background: #003366;
+  background: #00416B;
   border: 4px solid #fff;
-  box-shadow: 0 0 0 3px #003366;
+  box-shadow: 0 0 0 3px #00416b;
   border-radius: 50%;
   margin: 0 auto 20px;
   transition: all 0.3s ease;
 }
 
 .timeline-item:hover .circle {
-  background: #ff3b30;
+  background: #b12028;
   box-shadow: 0 0 0 6px rgba(255, 59, 48, 0.3);
 }
 
 .year {
   font-size: 1.1rem;
-  color: #003366;
+  color: #00416B;
   font-weight: 800;
 }
 
 .text {
   font-size: 0.9rem;
-  color: #555;
+  color: #666;
   margin-top: 5px;
 }
 

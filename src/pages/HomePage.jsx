@@ -8,6 +8,7 @@ import Section6 from '../sections/homepage/Section6.jsx';
 import Section7 from '../sections/homepage/Section7.jsx';
 import Section8 from '../sections/homepage/Section8.jsx';
 import Section9 from '../sections/homepage/Section9.jsx';
+import Boletin from  '../components/Boletin.jsx'
 
 const HomePage = () => {
   return (
@@ -21,6 +22,7 @@ const HomePage = () => {
       <Section7 />
       <Section8 />
       <Section9 />
+      <Boletin/>
     </>
   );
 };

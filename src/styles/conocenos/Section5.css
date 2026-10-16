@@ -1,5 +1,7 @@
 /* src/styles/conocenos/Section5.css */
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 .section5-container {
   padding: 60px 20px;
   background-color: #ffffff;
@@ -22,7 +24,7 @@
 }
 
 .logo-wrapper {
-  flex: 0 1 220px;
+  flex: 0 1 280px; /* Aumentado para dar espacio al 30% más de tamaño */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -37,7 +39,7 @@
 
 .logo-img {
   width: 100%;
-  max-width: 200px; 
+  max-width: 260px; /* Aumentado de 200px a 260px (~30% más grande en desktop) */
   height: auto;
   object-fit: contain;
   display: block;
@@ -67,7 +69,7 @@
   }
 
   .logo-img {
-    max-width: 130px; /* Tamaño controlado para evitar desbordes */
+    max-width: 120px; /* Aumentado de 130px a 170px (~30% más grande en móviles) */
   }
 }
 
@@ -78,6 +80,6 @@
   }
 
   .logo-img {
-    max-width: 160px;
+    max-width: 210px; /* Aumentado de 160px a 210px (~30% más grande en pantallas muy chicas) */
   }
 }

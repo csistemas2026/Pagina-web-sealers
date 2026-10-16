@@ -1,10 +1,16 @@
 /* src/styles/sostenibilidad/sos.css */
 
+/* Importar la fuente Poppins desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
 .sos-page-container {
   width: 100%;
   background-color: #ffffff;
-  font-family: Arial, sans-serif;
-  box-sizing: border-box;
 }
 
 .sos-container {
@@ -13,7 +19,7 @@
   padding: 0 30px;
 }
 
-/* --- 1. HERO BANNER SUPERIOR (Ajustado en tamaño y posición) --- */
+/* --- 1. HERO BANNER SUPERIOR --- */
 .sos-hero-banner {
   position: relative;
   width: 100%;
@@ -21,7 +27,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-color: #031b2f;
+  background-color: #00416B;
 }
 
 .sos-hero-bg {
@@ -48,14 +54,14 @@
   z-index: 3;
   left: 200px;
   right: 0;
-  top: 68%; /* Baja el bloque un poco más hacia el centro-abajo */
+  top: 68%;
   transform: translateY(-50%);
   padding: 0 60px;
 }
 
 .sos-hero-text h1 {
   color: #ffffff;
-  font-size: 1.80rem; /* Letra más pequeña y equilibrada */
+  font-size: 1.80rem;
   font-weight: 800;
   line-height: 1.25;
   margin-bottom: 12px;
@@ -63,13 +69,13 @@
 }
 
 .sos-hero-divider {
-  width: 120px;
+  width: 150px;
   height: 4px;
-  background-color: #b91c1c;
+  background-color: #B12028;
   border-radius: 2px;
 }
 
-/* --- 2. SECCIÓN PRINCIPAL (PLANETA) --- */
+/* --- 2. SECCIÓN PRINCIPAL (PLANETA / HOJA COMPLETA) --- */
 .sos-main-section {
   padding: 60px 0;
   background-color: #ffffff;
@@ -85,13 +91,15 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .sos-planeta-img {
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  object-fit: cover;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 .sos-content-box {
@@ -99,7 +107,7 @@
 }
 
 .sos-subtitle-line {
-  color: #b91c1c;
+  color: #B12028;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -114,13 +122,13 @@
   position: absolute;
   left: 0;
   bottom: -4px;
-  width: 120px;
+  width: 360px;
   height: 2px;
-  background-color: #b91c1c;
+  background-color: #B12028;
 }
 
 .sos-content-box h2 {
-  color: #0b2545;
+  color: #00416B;
   font-size: 2.1rem;
   font-weight: 800;
   margin-bottom: 20px;
@@ -128,9 +136,10 @@
 }
 
 .sos-content-box p {
-  color: #475569;
+  color: #666;
   font-size: 1rem;
   line-height: 1.6;
+  text-align: justify;
 }
 
 /* --- 3. SECCIÓN REUTILIZAMOS --- */
@@ -145,7 +154,7 @@
 }
 
 .sos-section-title-center h2 {
-  color: #0b2545;
+  color: #00416B;
   font-size: 2rem;
   font-weight: 800;
 }
@@ -157,7 +166,7 @@
 }
 
 .sos-card-item {
-  background-color: #ffffff;
+  background-color: #f4f6f8fc;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
@@ -186,7 +195,7 @@
 }
 
 .sos-card-item p {
-  color: #334155;
+  color: #666;
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.4;
@@ -202,27 +211,34 @@
 
 .sos-huella-header {
   margin-bottom: 35px;
+  text-align: left;
 }
 
 .huella-title {
-  color: #0b2545;
+  color: #00416B;
   font-size: 1.9rem;
   font-weight: 800;
   margin-bottom: 8px;
 }
 
 .red-divider {
-  width: 140px;
-  height: 3px;
-  background-color: #b91c1c;
-  margin-bottom: 20px;
+  width: 200px !important; /* Fuerza el ancho deseado */
+  max-width: none !important; /* Elimina cualquier tope de ancho */
+  background-color: #B12028;
+  margin-top: 8px; /* Separación con el título "Huella Viva" */
+  margin-bottom: 20px; /* Separación con el párrafo inferior */
+  margin-left: 0; /* Asegura alineación al borde izquierdo */
+  border-radius: 2px;
+  display: block;
+  
 }
 
 .sos-huella-header p {
-  color: #475569;
+  color: #666;
   font-size: 0.95rem;
   line-height: 1.6;
-  max-width: 1100px;
+  max-width: 1200px;
+  text-align: justify;
 }
 
 .sos-huella-grid-4 {
@@ -232,17 +248,18 @@
 }
 
 .huella-item-card {
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   border: 1px solid #e2e8f0;
+  background-color: #ffffff;
 }
 
 .huella-img-box {
   width: 100%;
-  height: 170px;
+  height: 180px;
   background-color: #ffffff;
   display: flex;
   align-items: center;
@@ -258,14 +275,36 @@
 }
 
 .huella-label {
-  background-color: #9cb071;
+  background-color: #a7be7e;
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   text-align: center;
-  padding: 10px;
+  padding: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+/* Card 4: Bloque completo para Huella Viva */
+.huella-item-card.huella-logo-card {
+  border: none;
+  background-color: #b9ce96; /* Verde pistacho claro corporativo */
+}
+
+.huella-full-box {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.huella-full-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* --- 5. BANNER INFERIOR --- */
@@ -289,7 +328,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: none;
 }
 
 .sos-banner-content-wrapper {
@@ -298,42 +336,108 @@
   width: 100%;
   display: flex;
   justify-content: flex-end;
-  padding: 40px 30px;
+  padding: 30px 40px;
 }
 
 .sos-banner-content {
-  padding: 35px;
-  max-width: 450px;
+  max-width: 550px;
   width: 100%;
-  
+}
+
+.banner-subtitle-wrapper {
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.banner-subtitle {
+  color: #B12028;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.banner-red-line {
+  width: 100%;
+  height: 3px;
+  background-color: #B12028;
+  margin-top: 4px;
 }
 
 .sos-banner-content h2 {
-  color: #0b2545;
-  font-size: 1.7rem;
+  color: #00416B;
+  font-size: 2.2rem;
   font-weight: 800;
-  margin: 15px 0 22px 0;
+  margin: 10px 0 20px 0;
   line-height: 1.2;
 }
 
 .btn-ver-propuesta {
-  background-color: #b91c1c;
+  background-color: #B12028;
   color: #ffffff;
   border: none;
   border-radius: 6px;
-  padding: 12px 22px;
+  padding: 10px 22px;
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   transition: background-color 0.2s, transform 0.2s;
 }
 
 .btn-ver-propuesta:hover {
-  background-color: #991b1b;
+  background-color: #8c181f;
   transform: translateY(-2px);
+}
+
+.banner-social-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.banner-social-footer strong {
+  color: #334155;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.social-circle:hover {
+  transform: scale(1.1);
+}
+
+.social-circle.tiktok {
+  background-color: #0a0a0a;
+}
+
+.social-circle.instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
+}
+
+.social-circle svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* ===================================================
@@ -361,6 +465,16 @@
 
   .sos-banner-content-wrapper {
     justify-content: center;
+    text-align: center;
+  }
+
+  .banner-subtitle-wrapper {
+    align-items: center;
+  }
+
+  .banner-social-footer {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 }
 

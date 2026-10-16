@@ -14,7 +14,7 @@
   --color-white:       #ffffff;
   --color-text:        #333333;
   --color-text-light:  #666666;
-  --font-main: 'Segoe UI', Arial, sans-serif;
+  --font-main: 'Poppins', 'Segoe UI', Arial, sans-serif;
   --transition: 0.25s ease;
   --radius: 6px;
   --shadow: 0 4px 18px rgba(0,0,0,0.10);

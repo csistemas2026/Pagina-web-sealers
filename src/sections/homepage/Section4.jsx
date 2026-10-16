@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import '../../styles/homepage/Section4.css';
 import precintoPlastico from '../../assets/images/precintoplastico.png';
 
@@ -26,9 +27,9 @@ function Section4() {
           <p className="section4-description">
             Control e integridad en cada operación.
           </p>
-          <button className="section4-btn">
+          <Link to="/productos/indicativos" className="section4-btn">
             DESCUBRE TU SOLUCIÓN DE SEGURIDAD <span className="btn-arrow"></span>
-          </button>
+          </Link>
         </div>
 
       </div>

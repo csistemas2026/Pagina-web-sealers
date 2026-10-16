@@ -22,8 +22,13 @@ function Section8() {
             <img src={asesoriaImg} alt="Asesora de Seguridad" className="advisor-img" />
           </div>
 
-          {/* Botón Flotante "Estamos listos para ayudarte" */}
-          <button className="advisor-float-btn">
+          {/* Enlace de WhatsApp "Estamos listos para ayudarte" */}
+          <a 
+            href="https://wa.me/51998338030?text=Hola,%20deseo%20recibir%20asesoría%20profesional" 
+            className="advisor-float-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <div className="advisor-btn-icon">
               <i className="fa-solid fa-comments"></i>
             </div>
@@ -31,7 +36,7 @@ function Section8() {
               <span>ESTAMOS LISTOS</span>
               <strong>PARA AYUDARTE</strong>
             </div>
-          </button>
+          </a>
         </div>
 
       </div>

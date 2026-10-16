@@ -47,7 +47,7 @@
 
 /* Título principal en azul marino oscuro */
 .section5-title {
-  color: #004068;
+  color: #00416B;
   font-size: 56px;       
   font-weight: 800;
   line-height: 1.1;
@@ -57,7 +57,7 @@
 
 /* Párrafo descriptivo corto */
 .section5-description {
-  color: #666666;
+  color: #666;
   font-size: 18px;       
   margin: 0 0 40px 0;
   max-width: 420px;      /* Ampliado para acomodar el nuevo tamaño de letra */
@@ -66,7 +66,7 @@
 
 /* Botón Rojo */
 .section5-btn {
-  background-color: #b71c1c;
+  background-color: #B12028;
   color: #ffffff;
   border: none;
   padding: 16px 32px;
@@ -79,6 +79,8 @@
   gap: 12px;
   box-shadow: 0 6px 15px rgba(183, 28, 28, 0.2);
   transition: background-color 0.2s ease;
+
+  text-decoration: none; white-space: nowrap;
 }
 
 .section5-btn:hover {

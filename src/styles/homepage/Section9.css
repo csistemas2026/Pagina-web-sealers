@@ -3,7 +3,7 @@
    ========================================================================== */
 .blog-section {
   width: 100%;
-  background-color: #f8fafc; /* Gris muy claro sutil de fondo */
+  background-color: #f8fafc;
   padding: 60px 0;
   display: flex;
   justify-content: center;
@@ -13,7 +13,7 @@
 .blog-master-container {
   width: 70%;
   max-width: 1220px;
-  padding: 0 15px; /* Alineación perfecta con el resto del sitio */
+  padding: 0 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -24,7 +24,7 @@
 .blog-main-title {
   font-size: 50px;
   font-weight: 800;
-  color: #004070;
+  color: #00416b;
   margin: 0 0 15px 0;
 }
 
@@ -32,7 +32,7 @@
 .blog-title-line {
   width: 200px;
   height: 3px;
-  background-color: #b31d24; /* Rojo corporativo */
+  background-color: #B12028;
   display: block;
   margin-bottom: 20px;
 }
@@ -41,7 +41,7 @@
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px; /* Espacio óptimo entre tarjetas */
+  gap: 30px;
   width: 100%;
   margin: 0 auto 35px auto;
   box-sizing: border-box;
@@ -49,20 +49,22 @@
 
 /* Tarjeta individual del Blog */
 .blog-card {
-  background-color: #ffffff;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+ background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden; /* Obligatorio para que respete las esquinas redondeadas */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   width: 100%;
   min-width: 280px;
   box-sizing: border-box;
+  height: 100%;
 }
 
 .blog-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
 /* Contenedor de la foto del artículo */
@@ -70,57 +72,86 @@
   width: 100%;
   height: 220px;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .blog-card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-card-image img {
+  transform: scale(1.03);
 }
 
 /* Contenedor del contenido interno de la tarjeta */
 .blog-card-content {
-  padding: 24px;
+  padding: 24px 20px 20px 20px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
-  text-align: left;
+  text-align: center;
+  justify-content: flex-start;
 }
 
 /* Etiqueta de Categoría */
 .blog-category {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #718096;
   letter-spacing: 0.8px;
   margin-bottom: 12px;
   text-transform: uppercase;
+  display: block;
 }
 
 /* Título de la noticia */
 .blog-card-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #334155;
-  line-height: 1.5;
-  margin: 0 0 20px 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0b2545;
+  line-height: 1.4;
+  margin: 0;
   flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-transform: uppercase;
 }
 
-/* Metadatos inferiores (Lugar y Fecha) */
+/* --- FOOTER PLOMO DE BORDE A BORDE (FOTO 2) --- */
 .blog-card-meta {
+  background-color: #6c757d; 
+  color: #ffffff;
+  padding: 12px 18px;
+  font-size: 12.5px;
+  font-weight: 600;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13px;
-  color: #64748b;
-  border-top: 1px solid #f1f5f9;
-  padding-top: 15px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border-top: none;
+  
+  /* Esto asegura que el color plomo cubra exactamente las esquinas inferiores redondeadas de la card */
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 0;
 }
 
-.blog-card-meta i {
-  margin-right: 4px;
-  color: #94a3b8;
+.blog-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 /* --- FOOTER DE LA SECCIÓN --- */
@@ -135,7 +166,7 @@
 .blog-btn {
   display: inline-flex;
   align-items: center;
-  background-color: #b31d24;
+  background-color: #B12028;
   color: #ffffff;
   text-decoration: none;
   font-weight: 700;
@@ -144,6 +175,9 @@
   border-radius: 6px;
   gap: 12px;
   transition: background-color 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .blog-btn:hover {
@@ -151,7 +185,7 @@
 }
 
 /* ==========================================
-   AJUSTE RESPONSIVO (IPHONE 14 PRO Y MÓVILES)
+   AJUSTE RESPONSIVO
    ========================================== */
 
 @media (max-width: 768px) {
@@ -175,7 +209,6 @@
     margin-bottom: 30px;
   }
 
-  /* Rejilla a una sola columna en móvil */
   .blog-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -187,16 +220,15 @@
   }
 
   .blog-card-image {
-    height: 180px;
+    height: 190px;
   }
 
   .blog-card-content {
-    padding: 20px;
+    padding: 20px 15px;
   }
 
   .blog-card-title {
-    font-size: 16px;
-    margin-bottom: 15px;
+    font-size: 15px;
   }
 
   .blog-footer-text {

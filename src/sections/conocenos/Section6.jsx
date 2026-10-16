@@ -19,8 +19,6 @@ function Section6() {
       <div className="certificaciones-grid">
         <img src={iso28000} alt="ISO 28000" />
         <img src={iso9001} alt="ISO 9001:2015" />
-        <img src={iso17712} alt="ISO 17712" />
-        <img src={marcaPeru} alt="Marca Perú" />
       </div>
     </section>
   );

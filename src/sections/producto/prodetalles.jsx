@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import Boletin from '../../components/Boletin.jsx';
 import Banner from '../../components/Banner';
 import '../../styles/producto/prodetalles.css';
-import { baseDeDatosCategorias, solucionesSecundarias, seguridadElectronica } from '../../data/productosData';
+import { baseDeDatosCategorias, seguridadElectronica } from '../../data/productosData';
 
 export default function ProDetalles({ productos = [] }) {
   const location = useLocation();
@@ -38,14 +39,62 @@ export default function ProDetalles({ productos = [] }) {
     );
   }
 
-  // Identificar dinámicamente la clave de categoría actual del producto
+  // Identificar dinámicamente la categoría actual del producto
   let categoriaActualKey = '';
+  let productosDeLaCategoria = [];
+
   for (const [key, catObj] of Object.entries(baseDeDatosCategorias)) {
     if (catObj.productos.some(p => String(p.id) === String(producto.id))) {
       categoriaActualKey = key;
+      productosDeLaCategoria = catObj.productos;
       break;
     }
   }
+
+  if (!categoriaActualKey && seguridadElectronica.some(p => String(p.id) === String(producto.id))) {
+    productosDeLaCategoria = seguridadElectronica;
+  }
+
+  // --- LÓGICA DE RECOMENDADOS: ROTACIÓN POR BLOQUES DE 5 EN 5 ---
+  const [indiceInicio, setIndiceInicio] = useState(0);
+  const [estaVolteando, setEstaVolteando] = useState(false);
+
+  // Filtrar productos de la misma categoría excluyendo el actual
+  const productosHermanos = productosDeLaCategoria.filter(
+    (item) => String(item.id) !== String(producto.id)
+  );
+
+  // Obtener los productos que se mostrarán actualmente en pantalla (máximo 5 por lote)
+  const obtenerProductosVisibles = () => {
+    if (productosHermanos.length <= 5) return productosHermanos;
+    
+    const visibles = [];
+    const limite = Math.min(5, productosHermanos.length);
+    for (let i = 0; i < limite; i++) {
+      const index = (indiceInicio + i) % productosHermanos.length;
+      visibles.push(productosHermanos[index]);
+    }
+    return visibles;
+  };
+
+  const listaRecomendados = obtenerProductosVisibles();
+
+  // Efecto para rotar el bloque completo de 5 en 5 cada 6 segundos
+  useEffect(() => {
+    if (productosHermanos.length <= 5) return; // Si hay 5 o menos, no rotan
+
+    const intervalo = setInterval(() => {
+      setEstaVolteando(true); // Inicia el efecto de volteo en 3D
+      
+      setTimeout(() => {
+        // Salta de 5 en 5 productos
+        setIndiceInicio((prev) => (prev + 5) % productosHermanos.length);
+        setEstaVolteando(false); // Termina el volteo mostrando el nuevo bloque
+      }, 400); // Mitad de la animación para cambiar el lote de datos
+    }, 6000); // Rota el lote cada 6 segundos
+
+    return () => clearInterval(intervalo);
+  }, [productosHermanos.length, indiceInicio]);
 
   // 3. Imagen con fondo blanco
   const imagenDetalle = producto?.imgBlanco || producto?.img;
@@ -55,11 +104,6 @@ export default function ProDetalles({ productos = [] }) {
     : [imagenDetalle].filter(Boolean);
 
   const [activeImgIndex, setActiveImgIndex] = useState(0);
-
-  // --- LÓGICA IDÉNTICA A MAIN.JSX PARA EXCLUIR LA CATEGORÍA ACTUAL ---
-  const listaRecomendados = (solucionesSecundarias || []).filter((item) => {
-    return item.id !== categoriaActualKey && item.categoryKey !== categoriaActualKey;
-  });
 
   const currentUrl = window.location.href;
 
@@ -77,14 +121,18 @@ export default function ProDetalles({ productos = [] }) {
   };
 
   const handleCotizar = () => {
-    const phone = '51999999999';
+    const phone = '51998338030';
     const text = encodeURIComponent(`Hola, me interesa solicitar una cotización para el producto: ${producto.title}`);
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   };
 
+  // DESCARGA O APERTURA DIRECTA DE LA FICHA TÉCNICA
   const handleDescargarFicha = () => {
-    if (producto.fichaTecnica || producto.pdf) {
-      window.open(producto.fichaTecnica || producto.pdf, '_blank');
+    const rutaPdf = producto.fichaTecnica || producto.pdf;
+    
+    if (rutaPdf) {
+      // Abre el PDF en una pestaña nueva
+      window.open(rutaPdf, '_blank', 'noopener,noreferrer');
     } else {
       alert('La ficha técnica estará disponible próximamente.');
     }
@@ -94,7 +142,7 @@ export default function ProDetalles({ productos = [] }) {
     <div className="detalle-page-container">
       
       {/* BANNER SUPERIOR */}
-      <Banner title={producto.category || "Detalle de Producto"} />
+      <Banner title={producto.category} />
 
       {/* BOTÓN REGRESAR */}
       <div className="detalle-back-container">
@@ -127,27 +175,16 @@ export default function ProDetalles({ productos = [] }) {
               alt={producto.title} 
             />
           </div>
-
-          {/* Dots del slider 
-          <div className="detalle-dots">
-            {(galeriaImagenes.length > 1 ? galeriaImagenes : [1, 2, 3, 4]).map((_, idx) => (
-              <span
-                key={idx}
-                className={`dot ${activeImgIndex === idx ? 'active' : ''}`}
-                onClick={() => setActiveImgIndex(idx % galeriaImagenes.length)}
-              />
-            ))}
-          </div>*/}
         </div>
 
         {/* COLUMNA DERECHA: DETALLES Y ESPECIFICACIONES */}
         <div className="detalle-info-section">
-          <span className="detalle-category">
-            {producto.category || 'PRECINTO INDICATIVO'}
-          </span>
           <h2 className="detalle-title">
             {producto.title}
           </h2>
+          <span className="detalle-category">
+            {producto.category}
+          </span>
           <p className="detalle-desc">
             {producto.description}
           </p>
@@ -264,26 +301,28 @@ export default function ProDetalles({ productos = [] }) {
             <div className="recomendados-grid">
               {listaRecomendados.map((item) => (
                 <div 
-                  className="main-card" 
+                  className={`recomendado-card ${estaVolteando ? 'volteando' : ''}`} 
                   key={item.id}
-                  onClick={() => navigate(item.path || `/subproductos/prodetalles/${item.id}`, { state: { producto: item } })}
+                  onClick={() => {
+                    navigate(item.path || `/subproductos/prodetalles/${item.id}`, { state: { producto: item } });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   style={{ cursor: 'pointer' }}
                 >
-                  <div className="main-card-img-box">
-                    <img src={item.img || item.image} alt={item.title} />
-                    
-                    <div className="main-card-overlay">
-                      <div className="eye-icon">👁</div>
-                      <span className="main-card-cat">{item.category}</span>
-                      <h3 className="main-card-title">{item.title}</h3>
-                    </div>
+                  <div className="recomendado-img-box">
+                    <img src={item.imgBlanco || item.img || item.image} alt={item.title} />
                   </div>
+                  <span className="recomendado-sub">{item.category}</span>
+                  <h3 className="recomendado-nombre">{item.title}</h3>
                 </div>
               ))}
             </div>
           </div>
         </section>
       )}
+
+      {/* BOLETÍN */}
+      <Boletin />
 
     </div>
   );

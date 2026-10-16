@@ -38,7 +38,7 @@
 
 /* El pequeño tag rojo arriba del título */
 .section3-tag {
-  color: #b31d24;
+  color: #B12028;
   font-size: 16px;       /* Aumentado de 13px */
   font-weight: 700;
   letter-spacing: 1px;   /* Mayor espaciado para un look más premium */
@@ -47,7 +47,7 @@
 
 /* Título imponente en azul marino oscuro */
 .section3-title {
-  color: #004068;
+  color: #00416B;
   font-size: 56px;       /* Aumentado */
   font-weight: 800;
   line-height: 1.1;
@@ -57,7 +57,7 @@
 
 /* Párrafo descriptivo corto en gris */
 .section3-description {
-  color: #666666;
+  color: #666;
   font-size: 18px;       /* Aumentado de 15px */
   margin: 0 0 40px 0;    /* Más espacio antes del botón */
   max-width: 400px;      /* Un poco más ancho */
@@ -66,19 +66,23 @@
 
 /* Botón Rojo "DESCUBRE TU SOLUCIÓN..." */
 .section3-btn {
-  background-color: #b31d24;
+  background-color: #B12028;
   color: #ffffff;
   border: none;
-  padding: 16px 32px;    /* Más grande y cómodo */
-  font-size: 16px;       /* Aumentado de 11px */
+  padding: 12px 16px; /* Ajusta el padding horizontal si lo ves muy apretado */
+  font-size: 16px;
   font-weight: 700;
-  border-radius: 6px;    /* Bordes un poco más suaves */
+  border-radius: 6px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 12px;
   box-shadow: 0 6px 15px rgba(183, 28, 28, 0.2);
   transition: background-color 0.2s ease;
+  
+  /* Agrega estas dos líneas: */
+  text-decoration: none; 
+  white-space: nowrap;
 }
 
 .section3-btn:hover {

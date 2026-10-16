@@ -7,6 +7,7 @@ import Section5 from '../sections/conocenos/Section5.jsx';
 import Section6 from '../sections/conocenos/Section6.jsx';
 import Section7 from '../sections/conocenos/Section7.jsx';
 import Section8 from '../sections/conocenos/Section8.jsx';
+import Boletin from  '../components/Boletin.jsx'
 
 // Aquí importarás tus futuras secciones específicas de "Conócenos"
 // import HistoriaSection from '../sections/conocenos/HistoriaSection';
@@ -23,8 +24,8 @@ function Conocenos() {
         <Section6/>
         <Section7/>
         <Section8/>
-      </main>      
-      <WhatsAppButton />
+        <Boletin/>
+      </main>     
     </div>
   );
 }

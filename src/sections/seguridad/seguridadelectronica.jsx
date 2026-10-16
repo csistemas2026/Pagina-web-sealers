@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Banner from '../../components/Banner';
 import '../../styles/seguridad/seguridadelectronica.css';
+import Boletin from '../../components/Boletin.jsx';
 import { seguridadElectronica } from '../../data/productosData';
 
 import imgLogistica from '../../assets/images/logistica.jpg';
@@ -20,32 +21,44 @@ const SeccionSeguridadElectronica = () => {
     <div className="seguridad-page-container">
       <Banner title="Seguridad electrónica" />
 
-      {/* Tarjetas Principales */}
+      {/* Tarjetas Principales (Con efecto de ojo rojo al hacer hover) */}
       <section className="seguridad-main-products">
         <div className="seguridad-container">
-          <div className="products-grid-3" style={{ justifyContent: 'center', display: 'flex', gap: '20px' }}>
+          <div className="products-grid-2">
             
-            {/* Card 1: Candados Electrónicos (Abre el nivel 2) */}
+            {/* Card 1: Candados Electrónicos */}
             <div 
-              className="product-card" 
+              className="product-card principal-card" 
               onClick={() => navigate('/seguridad/candados-electronicos')}
-              style={{ cursor: 'pointer', userSelect: 'none' }}
             >
               <img src={candadoEjemplo?.imggeneral} alt="Candados Electrónicos" />
-              <div className="card-overlay">
+              <div className="card-overlay-hover">
+                <div className="card-eye-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </div>
+                <div className="card-overlay-line"></div>
                 <h3>CANDADOS ELECTRÓNICOS</h3>
               </div>
             </div>
 
-            {/* Card 2: Lector RFID (Abre directamente el detalle 35) */}
+            {/* Card 2: Lector RFID */}
             {rfidItem && (
               <div 
-                className="product-card" 
+                className="product-card principal-card" 
                 onClick={() => navigate(rfidItem.path, { state: { producto: rfidItem } })}
-                style={{ cursor: 'pointer', userSelect: 'none' }}
               >
                 <img src={rfidItem.img} alt={rfidItem.title} />
-                <div className="card-overlay">
+                <div className="card-overlay-hover">
+                  <div className="card-eye-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div className="card-overlay-line"></div>
                   <h3>LECTOR RFID</h3>
                 </div>
               </div>
@@ -55,7 +68,7 @@ const SeccionSeguridadElectronica = () => {
         </div>
       </section>
 
-      {/* Sección de Industrias */}
+      {/* Sección de Industrias (Diseño clásico con texto visible) */}
       <section className="seguridad-industrias-section">
         <div className="seguridad-container">
           <h2 className="industrias-title">Soluciones para distintas industrias</h2>
@@ -64,19 +77,19 @@ const SeccionSeguridadElectronica = () => {
           <div className="industrias-grid-3">
             <div className="industria-card">
               <img src={imgLogistica} alt="Logística" />
-              <div className="card-overlay">
+              <div className="industria-overlay">
                 <h4>LOGÍSTICA</h4>
               </div>
             </div>
             <div className="industria-card">
               <img src={imgAlmacen} alt="Almacén" />
-              <div className="card-overlay">
+              <div className="industria-overlay">
                 <h4>ALMACÉN</h4>
               </div>
             </div>
             <div className="industria-card">
               <img src={imgRetail} alt="Retail" />
-              <div className="card-overlay">
+              <div className="industria-overlay">
                 <h4>RETAIL</h4>
               </div>
             </div>
@@ -84,7 +97,7 @@ const SeccionSeguridadElectronica = () => {
         </div>
       </section>
 
-      {/* Banner Promocional */}
+      {/* Banner Promocional (Fondo limpio y nítido a todo color) */}
       <section 
         className="seguridad-promo-banner" 
         style={{ backgroundImage: `url(${imgBannerPromo})` }}
@@ -95,6 +108,9 @@ const SeccionSeguridadElectronica = () => {
           </div>
         </div>
       </section>
+
+      <Boletin/>
+
     </div>
   );
 };

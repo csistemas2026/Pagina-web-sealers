@@ -2,13 +2,13 @@
 
 .certificaciones-container {
     text-align: center;
-    padding: 100px 40px;
+    padding: 100px 20px;
     background-color: #f9f9f9;
     overflow-x: hidden;
 }
 
 .certificaciones-title {
-    color: #003366;
+    color: #00416B;
     font-size: 3.5rem;
     margin-bottom: 40px;
     font-weight: bold;
@@ -24,12 +24,12 @@
     transform: translateX(-50%);
     width: 200px; 
     height: 4px;
-    background-color: #ff3b30;
+    background-color: #B12028;
     border-radius: 2px;
 }
 
 .certificaciones-subtitle {
-    color: #444;
+    color: #666;
     font-size: 1.5rem;
     margin-bottom: 60px;
     max-width: 800px;

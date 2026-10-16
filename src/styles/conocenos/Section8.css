@@ -1,5 +1,7 @@
 /* src/styles/conocenos/Section8.css */
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 .section8-container {
     background-color: #e8f3e5; /* Verde muy claro de fondo */
     padding: 80px 40px;
@@ -8,6 +10,7 @@
     width: 100%;
     box-sizing: border-box;
     overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
 }
 
 .section8-content {
@@ -58,6 +61,28 @@
     line-height: 1.6;
     margin-top: 20px;
     padding: 0 20px; /* Un poco de aire a los lados */
+}
+
+/* --- ESTILOS DEL BOTÓN DE SOSTENIBILIDAD --- */
+.section8-btn {
+    margin-top: 25px;
+    background-color: #004D0E;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.section8-btn:hover {
+    background-color: #b91c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(185, 28, 28, 0.25);
 }
 
 

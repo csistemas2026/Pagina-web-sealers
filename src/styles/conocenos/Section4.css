@@ -1,5 +1,7 @@
 /* src/styles/conocenos/Section4.css */
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 .section4-define {
     padding: 80px 20px;
     text-align: center;
@@ -10,7 +12,7 @@
 }
 
 .section4-main-title {
-    color: #004068;
+    color: #00416B;
     font-size: 3rem;
     margin-bottom: 20px;
     font-weight: 700;
@@ -20,7 +22,7 @@
     width: 100%;
     max-width: 200px;
     height: 4px;
-    background-color: #ff3b30;
+    background-color: #B12028;
     margin: 0 auto 20px auto;
     border-radius: 2px;
 }
@@ -69,7 +71,7 @@
 .value-title {
     margin-top: 15px;
     font-size: 1.1rem;
-    color: #003366;
+    color: #00416B;
     font-weight: 700;
     line-height: 1.3;
 }

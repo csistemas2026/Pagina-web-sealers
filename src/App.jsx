@@ -52,6 +52,7 @@ function App() {
             <Route path="/cursos" element={<Cursos />} />
             <Route path="/cursos/:id" element={<DetalleCurso />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/categoria/:categoria" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogDetalle />} />
             <Route path="/sostenibilidad" element={<Sostenibilidad />} />
             

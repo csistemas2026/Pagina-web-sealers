@@ -2,64 +2,49 @@
    FOOTER PRINCIPAL - ESTILOS GENERALES (DESKTOP)
    ========================================================================== */
 
-/* Contenedor principal */
 .site-footer {
-  background-color: #0f3861; /* Azul corporativo sólido */
+  background-color: #043e6d; /* Azul corporativo exacto de Sealers */
   color: #ffffff;
   padding: 40px 20px 20px;
   font-size: 14px;
   width: 100%;
   box-sizing: border-box;
   overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
 }
 
 .footer-container {
-  max-width: 1200px; /* Ancho máximo estándar bien distribuido */
+  max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.2fr 1.2fr; /* Proporciones corregidas */
-  gap: 40px; /* Separación moderada entre columnas */
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr 1.4fr; /* Distribución precisa de 5 columnas */
+  gap: 30px;
   align-items: start;
   width: 100%;
   box-sizing: border-box;
-  text-align: left; /* Alineación normal a la izquierda */
+  text-align: left;
 }
 
-/* Columna de la marca / logo */
+/* Columna 1: Marca / Logo */
 .col-brand {
   width: 100%;
-  max-width: 320px;
-  /* Se eliminó flex: 1 para corregir el conflicto con CSS Grid */
 }
 
 .footer-logo-img {
-  max-width: 180px;
+  max-width: 160px;
   width: 100%;
   height: auto;
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .footer-description {
-  font-size: 14px;
-  margin: 10px 0;
-  color: #f1efef;
+  font-size: 13px;
+  margin: 0;
+  color: #d1d5db;
   line-height: 1.5;
-}
-
-.footer-divider-red {
-  border: none;
-  height: 2px;
-  background: #b31a1a;
-  width: 100%;
-  max-width: 320px;
-  margin: 10px 0;
-}
-
-.info-item {
-  margin-bottom: 8px;
-  font-size: 14px;
-  line-height: 1.4;
 }
 
 /* Títulos de sección */
@@ -67,10 +52,11 @@
   font-size: 14px;
   margin-bottom: 15px;
   color: #fff;
-  border-bottom: 2px solid #b31a1a;
+  border-bottom: 2px solid #cc0000; /* Línea roja distintiva bajo el título */
   display: inline-block;
-  padding-bottom: 5px;
-  font-weight: bold;
+  padding-bottom: 4px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 /* Listas de enlaces */
@@ -86,12 +72,12 @@
 .footer-links li {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   width: 100%;
 }
 
 .footer-links a {
-  color: #ffffff;
+  color: #e5e7eb;
   text-decoration: none;
   font-size: 13px;
   transition: color 0.3s ease;
@@ -99,17 +85,18 @@
 
 .footer-links a:hover {
   color: #ffffff;
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 .arrow-red {
-  color: #b31a1a;
-  margin-right: 5px;
+  color: #cc0000;
+  margin-right: 6px;
+  font-weight: bold;
 }
 
 .siguenos-text {
   font-size: 13px;
-  color: #f1efef;
+  color: #d1d5db;
   line-height: 1.4;
   margin-bottom: 15px;
 }
@@ -118,31 +105,34 @@
 .social-icons {
   display: flex;
   gap: 8px;
-  margin-top: 15px;
+  margin-top: 10px;
 }
 
 .social-btn {
   width: 32px;
   height: 32px;
-  background: #112d42;
+  background: #0f2c44;
   color: #fff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: bold;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .social-btn:hover {
   transform: translateY(-2px);
-  background-color: #b31a1a;
+  background-color: #cc0000;
 }
 
-/* Libro de reclamaciones */
+/* Columna 5: Libro de Reclamaciones (con línea divisoria vertical a la izquierda) */
 .col-reclamaciones {
   text-align: left;
+  padding-left: 25px;
+  border-left: 1px solid rgba(204, 0, 0, 0.6); /* Línea vertical roja como en la imagen */
 }
 
 .reclamaciones-content {
@@ -152,52 +142,99 @@
 }
 
 .book-icon-svg {
-  width: 40px;
-  height: 40px;
-  color: #fff;
-  margin-bottom: 10px;
+  width: 100px;
+  height: 100px;
+  color: #ffffff;
+  margin-bottom: 15px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .btn-libro {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 10px 16px;
-  background: #fff;
+  gap: 10px;
+  padding: 9px 18px;
+  background: #ffffff;
   color: #031b2f;
   border: none;
   border-radius: 4px;
   cursor: pointer;
   font-weight: bold;
   font-size: 13px;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  margin-left: 50px;
 }
 
 .btn-libro:hover {
   background-color: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.btn-arrow {
+  color: #cc0000;
+  font-size: 14px;
+}
+
+/* Línea roja divisoria superior para la barra de contactos */
+.footer-contact-divider {
+  max-width: 1200px;
+  margin: 35px auto 20px auto;
+  height: 2px;
+  background-color: #cc0000;
+  width: 100%;
+}
+
+/* Barra inferior de contactos */
+.footer-bottom-contacts {
+  max-width: 1200px;
+  margin: 0 auto 20px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 13px;
+  color: #e5e7eb;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact-icon {
+  color: #cc0000 !important;
+  font-size: 15px;
 }
 
 /* Copyright al final */
 .footer-copyright {
   text-align: center;
-  margin-top: 30px;
   padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 12px;
-  color: #e2e8f0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11px;
+  color: #9ca3af;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 
 /* ==========================================================================
-   AJUSTE RESPONSIVO (IPHONE 14 PRO Y MÓVILES ≤ 768px)
+   AJUSTE RESPONSIVO (MÓVILES Y TABLETS)
    ========================================================================== */
 
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
   .footer-container {
-    grid-template-columns: repeat(2, 1fr); /* 2 columnas para tablets */
+    grid-template-columns: repeat(2, 1fr);
     gap: 30px;
+  }
+  .col-reclamaciones {
+    border-left: none;
+    padding-left: 0;
   }
 }
 
@@ -207,19 +244,19 @@
   }
 
   .footer-container {
-    grid-template-columns: 1fr; /* Una sola columna alineada en móviles */
+    grid-template-columns: 1fr;
     gap: 30px;
     text-align: center;
     align-items: center;
   }
 
-  /* Columna 1: Marca y Datos de Contacto */
-  .col-brand {
-    max-width: 100%;
+  .col-brand,
+  .col-reclamaciones {
+    border-left: none;
+    padding-left: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 100%;
   }
 
   .footer-logo-img {
@@ -227,34 +264,10 @@
   }
 
   .footer-description {
-    max-width: 320px;
-    margin: 0 auto 10px auto;
-    word-break: break-word;
+    max-width: 300px;
+    margin: 0 auto;
   }
 
-  .footer-divider-red {
-    margin: 15px auto;
-  }
-
-  .footer-info-list {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .info-item {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    text-align: center;
-    width: 100%;
-    max-width: 320px;
-    word-break: break-word;
-    gap: 6px;
-  }
-
-  /* Secciones y Listas */
   .footer-title {
     margin: 0 auto 15px auto;
   }
@@ -268,28 +281,24 @@
     justify-content: center;
   }
 
-  /* Redes Sociales */
   .siguenos-text {
-    max-width: 300px;
+    max-width: 280px;
     margin: 0 auto 15px auto;
   }
 
   .social-icons {
     justify-content: center;
-    margin: 15px auto 0 auto;
-  }
-
-  /* Libro de Reclamaciones */
-  .col-reclamaciones {
-    text-align: center;
+    margin: 0 auto;
   }
 
   .reclamaciones-content {
     align-items: center;
   }
 
-  .btn-libro {
-    max-width: 240px;
-    margin: 0 auto;
+  .footer-bottom-contacts {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
   }
 }

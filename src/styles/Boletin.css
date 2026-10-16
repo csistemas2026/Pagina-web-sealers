@@ -1,0 +1,113 @@
+.newsletter-section {
+  background-color: #F0F9FF; /* Fondo azul muy claro como en la referencia */
+  padding: 70px 20px; /* Aumentado de 50px a 70px para darle mayor altura */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.newsletter-container {
+  max-width: 750px; /* Ligeramente más ancho para equilibrar la mayor altura */
+  width: 100%;
+  text-align: center;
+}
+
+.newsletter-title {
+  font-size: 24px; /* Un poco más prominente */
+  font-weight: 800;
+  color: #041e42; /* Azul corporativo oscuro */
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.newsletter-subtitle {
+  font-size: 15px; /* Ligeramente más legible */
+  color: #555555;
+  margin-bottom: 35px; /* Más espacio hacia el formulario */
+}
+
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 18px 22px; /* Más alto y cómodo al escribir */
+  font-size: 16px; /* Letra un poco más grande */
+  border: 1px solid #bce0fd;
+  border-right: none;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  outline: none;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+.newsletter-input::placeholder {
+  color: #999999;
+}
+
+.newsletter-btn {
+  background-color: #04386b; /* Azul oscuro elegante del botón */
+  color: #ffffff;
+  border: none;
+  padding: 18px 35px; /* Más alto para emparejar con el input */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.newsletter-btn:hover {
+  background-color: #022446;
+}
+
+.newsletter-success-message {
+  margin-top: 15px;
+  color: #2e7d32; /* Verde éxito */
+  font-weight: 600;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   AJUSTE RESPONSIVO PARA MÓVILES
+   ========================================== */
+@media (max-width: 600px) {
+  .newsletter-section {
+    padding: 50px 15px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+    box-shadow: none;
+  }
+
+  .newsletter-input {
+    border-right: 1px solid #bce0fd;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    padding: 16px;
+  }
+
+  .newsletter-btn {
+    border-radius: 0 0 6px 6px;
+    width: 100%;
+    padding: 16px;
+  }
+}

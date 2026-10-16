@@ -1,5 +1,7 @@
 /* src/styles/conocenos/Section7.css */
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
 .section7-main-container {
     text-align: center;
     padding: 60px 20px;
@@ -19,13 +21,13 @@
 .section7-line {
     width: 200px;
     height: 4px;
-    background-color: #ff3b30;
+    background-color: #B12028;
     margin: 0 auto 20px auto;
     border-radius: 2px;
 }
 
 .section7-subtitle {
-    color: #333;
+    color: #666;
     font-size: 1.2rem;
     margin-bottom: 40px;
 }
@@ -105,7 +107,7 @@
 .download-btn {
     font-size: 0.95rem;
     padding: 12px 20px;
-    background-color: #d9534f;
+    background-color: #B12028;
     border: none;
     border-radius: 5px;
     color: white;

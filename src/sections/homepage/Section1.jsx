@@ -114,7 +114,7 @@ function Section1() {
 
         {/* Botón */}
         <button className="hero-button">
-          VER SOLUCIONES DE SEGURIDAD
+          VER PRECINTOS DE SEGURIDAD
         </button>
 
       </div>

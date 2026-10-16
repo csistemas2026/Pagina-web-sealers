@@ -20,7 +20,7 @@
 
 .section2-titulo {
   font-size: 3.5rem;
-  color: #a7250e;
+  color: #B12028;
   margin-bottom: 20px;
   font-weight: bold;
 }
@@ -37,13 +37,13 @@
 .section2-experiencia {
   font-size: 2.5rem;
   margin-bottom: 30px;
-  color: #031b2f;
+  color: #00416B;
   font-weight: bold;
 }
 
 .section2-descripcion {
   font-size: 1.3rem;
-  color: #0a0000;
+  color: #666;
   margin-bottom: 40px;
   max-width: 900px;
   text-align: center;

@@ -1,13 +1,27 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import '../styles/Header.css';
 import logoheader from '../assets/images/logoheader.gif';
 import { Link } from 'react-router-dom';
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 80) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
         
         {/* LADO IZQUIERDO: Logo */}
@@ -17,7 +31,7 @@ function Header() {
           </Link>
         </div>
 
-        {/* BOTÓN HAMBURGUESA: Solo visible en móvil */}
+        {/* BOTÓN HAMBURGUESA: Móvil */}
         <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)}>
           ☰
         </button>
@@ -46,7 +60,7 @@ function Header() {
                 <i className="fa-solid fa-envelope header-red-icon"></i>
                 <a href="mailto:venta@sealers.com.pe" className="top-link">venta@sealers.com.pe</a>
               </div>
-              <div className="info-lang">                
+              <div className="info-lang">             
                 <img src="https://flagcdn.com/w40/es.png" alt="España" className="flag-icon" />
               </div>
             </div>
@@ -57,12 +71,12 @@ function Header() {
 
             {/* MENÚ DESPLEGABLE DE PRODUCTOS */}
             <div className="nav-dropdown-wrapper">
-              <a href="/categorias" onClick={() => setIsOpen(false)}>PRODUCTOS</a>
+              <Link to="/categorias" onClick={() => setIsOpen(false)}>PRODUCTOS</Link>
 
               {/* NIVEL 1 */}
               <ul className="dropdown-level-1">
                 <li className="has-submenu">
-                  <a href="#alta-seguridad">PRECINTOS DE ALTA SEGURIDAD (H)</a>
+                  <a href="/productos/alta-seguridad">PRECINTOS DE ALTA SEGURIDAD (H)</a>
                   {/* NIVEL 2 */}
                   <ul className="dropdown-level-2">
                     <li><a href="#metalico-flexible-h">METÁLICO FLEXIBLE</a></li>
@@ -71,7 +85,7 @@ function Header() {
                 </li>
 
                 <li className="has-submenu">
-                  <a href="#seguridad">PRECINTOS DE SEGURIDAD (S)</a>
+                  <a href="/productos/seguridad">PRECINTOS DE SEGURIDAD (S)</a>
                   {/* NIVEL 2 */}
                   <ul className="dropdown-level-2">
                     <li><a href="#metalico-flexible-s">METÁLICO FLEXIBLE</a></li>
@@ -79,7 +93,7 @@ function Header() {
                 </li>
 
                 <li className="has-submenu">
-                  <a href="#indicativos">PRECINTOS INDICATIVOS (I)</a>
+                  <a href="/productos/indicativos">PRECINTOS INDICATIVOS (I)</a>
                   {/* NIVEL 2 */}
                   <ul className="dropdown-level-2">
                     <li><a href="#plastico-ajustable">PLÁSTICO AJUSTABLE</a></li>
@@ -88,16 +102,60 @@ function Header() {
                   </ul>
                 </li>
 
-                <li><a href="#especiales">PRECINTOS ESPECIALES</a></li>
-                <li><a href="#kits">KITS ESPECIALIZADOS</a></li>
-                <li><a href="#big-bag">BOLSAS BIG BAG</a></li>
+                <li><a href="/productos/especiales">PRECINTOS ESPECIALES</a></li>
+                <li><a href="/productos/especializados">KITS ESPECIALIZADOS</a></li>
+                <li><a href="/productos/big-bag">BOLSAS BIG BAG</a></li>
               </ul>
             </div>
 
-            <a href="/seguridad" onClick={() => setIsOpen(false)}>SEGURIDAD ELECTRÓNICA</a>
-            <a href="/sostenibilidad" onClick={() => setIsOpen(false)}>SOSTENIBILIDAD</a>
-            <a href="/blog" onClick={() => setIsOpen(false)}>BLOG</a>
-            <a href="/contacto" onClick={() => setIsOpen(false)}>CONTACTO</a>
+            {/* MENÚ DESPLEGABLE DE SEGURIDAD ELECTRÓNICA */}
+            <div className="nav-dropdown-wrapper">
+              <Link to="/seguridad" onClick={() => setIsOpen(false)}>SEGURIDAD ELECTRÓNICA</Link>
+
+              {/* NIVEL 1 SEGURIDAD ELECTRÓNICA */}
+              <ul className="dropdown-level-1">
+                <li>
+                  <Link to="/seguridad/candados-electronicos" onClick={() => setIsOpen(false)}>CANDADOS ELECTRÓNICOS</Link>
+                </li>
+                <li>
+                  <Link to="/subproductos/prodetalles/34" onClick={() => setIsOpen(false)}>LECTOR RFID</Link>
+                </li>
+              </ul>
+            </div>
+
+            <Link to="/sostenibilidad" onClick={() => setIsOpen(false)}>SOSTENIBILIDAD</Link>
+
+            {/* MENÚ DESPLEGABLE DE BLOG */}
+            <div className="nav-dropdown-wrapper">
+              <Link to="/blog" onClick={() => setIsOpen(false)}>BLOG</Link>
+
+              {/* NIVEL 1 BLOG */}
+              <ul className="dropdown-level-1">
+                <li>
+                  <Link to="/blog/categoria/noticias" onClick={() => setIsOpen(false)}>NOTICIAS</Link>
+                </li>
+                <li>
+                  <Link to="/blog/categoria/exportaciones" onClick={() => setIsOpen(false)}>EXPORTACIONES</Link>
+                </li>          
+                <li>
+                  <a href="#" onClick={(e) => { e.preventDefault(); setIsOpen(false); }}>TRANSPORTE</a>
+                </li>
+                <li>
+                  <Link to="/blog/categoria/precintos" onClick={() => setIsOpen(false)}>PRECINTOS</Link>
+                </li>  
+                <li>
+                  <a href="#" onClick={(e) => { e.preventDefault(); setIsOpen(false); }}>ALMACENAMIENTO</a>
+                </li>
+                <li>
+                  <a href="#" onClick={(e) => { e.preventDefault(); setIsOpen(false); }}>SOSTENIBILIDAD</a>
+                </li>
+                <li>
+                  <a href="#" onClick={(e) => { e.preventDefault(); setIsOpen(false); }}>SEGURIDAD SATELITAL</a>
+                </li>
+              </ul>
+            </div>
+
+            <Link to="/contacto" onClick={() => setIsOpen(false)}>CONTACTO</Link>
           </nav>
 
         </div>

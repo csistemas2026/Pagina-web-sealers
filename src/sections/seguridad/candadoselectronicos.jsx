@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Banner from '../../components/Banner';
 import '../../styles/producto/main.css'; 
+import Boletin from '../../components/Boletin.jsx';
 import { seguridadElectronica, solucionesSecundarias } from '../../data/productosData';
 
 export default function CandadosElectronicos() {
@@ -65,7 +66,9 @@ export default function CandadosElectronicos() {
               <div className="main-card-img-box">
                 <img src={item.img} alt={item.title} />
                 <div className="main-card-overlay">
-                  <div className="eye-icon">👁</div>
+                 <div className="eye-icon">
+                    <i className="fa-solid fa-eye"></i>
+                  </div>
                   <h3 className="main-card-title">{item.title}</h3>
                   <span className="main-card-cat">{item.category}</span>
                 </div>
@@ -112,6 +115,9 @@ export default function CandadosElectronicos() {
           ))}
         </div>
       </section>
+
+      <Boletin/>
+
     </div>
   );
 }

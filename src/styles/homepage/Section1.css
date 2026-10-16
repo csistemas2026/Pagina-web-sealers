@@ -40,7 +40,7 @@
 
 /* LA CLAVE: El fondo rojo ajustado perfectamente a la palabra */
 .highlight-red {
-  background-color: #b31d24; /* El rojo corporativo exacto */
+  background-color: #B12028; /* El rojo corporativo exacto */
   padding: 2px 15px;         /* Colchón pequeño para que sea un rectángulo elegante */
   display: inline-block;     /* Evita que la caja roja se expanda a lo ancho */
   border-radius: 4px;        /* Un leve toque redondeado si lo requiere */
@@ -60,7 +60,7 @@
 
 /* Botón Rojo */
 .hero-button {
-  background-color: #b31d24;
+  background-color: #B12028;
   color: #ffffff;
   border: none;
   padding: 16px 32px;   
@@ -71,7 +71,7 @@
 }
 
 .hero-button:hover {
-  background-color: #b31d24;
+  background-color: #B12028;
 }
 
 /* ==========================================
@@ -154,7 +154,7 @@
 
 /* LA CLAVE: El fondo rojo ajustado perfectamente a la palabra */
 .highlight-red {
-  background-color: #b31d24; /* El rojo corporativo exacto */
+  background-color: #B12028; /* El rojo corporativo exacto */
   padding: 2px 15px;         /* Colchón pequeño para que sea un rectángulo elegante */
   display: inline-block;     /* Evita que la caja roja se expanda a lo ancho */
   border-radius: 4px;        /* Un leve toque redondeado si lo requiere */
@@ -174,7 +174,7 @@
 
 /* Botón Rojo */
 .hero-button {
-  background-color: #b31d24;
+  background-color: #B12028;
   color: #ffffff;
   border: none;
   padding: 16px 32px;   
@@ -185,11 +185,11 @@
 }
 
 .hero-button:hover {
-  background-color: #b31d24;
+  background-color: #B12028;
 }
 
 /* ==========================================
-   AJUSTE CENTRADO PARA IPHONE 14 PRO Y MÓVILES
+   AJUSTE CENTRADO PARA MÓVILES
    ========================================== */
 
 @media (max-width: 768px) {
