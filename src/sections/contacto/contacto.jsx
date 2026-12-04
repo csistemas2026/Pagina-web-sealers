@@ -76,9 +76,27 @@ const SeccionContacto = () => {
               <p>
                 <strong>Llámanos:</strong>
                 <br />
-                (01) 713 8800
+                <a href="tel:+5117138800" className="contacto-link">
+                  (01) 713 8800
+                </a>
                 <br />
-                +51 998 338 034
+                <a
+                  href="https://wa.link/4yqngz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contacto-link"
+                >
+                  +51 998 338 030
+                </a>
+                <br />
+                <a
+                  href="https://wa.link/c1vb7x"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contacto-link"
+                >
+                  +51 998 338 034
+                </a>
               </p>
             </div>
 
@@ -92,7 +110,13 @@ const SeccionContacto = () => {
               <p>
                 <strong>E-mail:</strong>
                 <br />
-                ventas@sealers.com.pe
+                <a href="mailto:ventas@sealers.com.pe" className="contacto-link">
+                  ventas@sealers.com.pe
+                </a>
+                <br />
+                <a href="mailto:garce@sealers.com.pe" className="contacto-link">
+                  garce@sealers.com.pe
+                </a>
               </p>
             </div>
 

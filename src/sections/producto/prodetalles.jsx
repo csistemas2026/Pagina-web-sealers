@@ -5,6 +5,13 @@ import Banner from '../../components/Banner';
 import '../../styles/producto/prodetalles.css';
 import { baseDeDatosCategorias, seguridadElectronica } from '../../data/productosData';
 
+const SOCIAL_LINKS = {
+  linkedin: 'https://www.linkedin.com/company/corporacionsealers',
+  facebook: 'https://www.facebook.com/CorporacionSealers/',
+  x: 'https://x.com/SEALERS_PERU',
+  instagram: 'https://www.instagram.com/corporacionsealers/',
+};
+
 export default function ProDetalles({ productos = [] }) {
   const location = useLocation();
   const navigate = useNavigate();
@@ -105,18 +112,10 @@ export default function ProDetalles({ productos = [] }) {
 
   const [activeImgIndex, setActiveImgIndex] = useState(0);
 
-  const currentUrl = window.location.href;
-
   const handleShare = (platform) => {
-    if (platform === 'linkedin') {
-      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`, '_blank');
-    } else if (platform === 'facebook') {
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`, '_blank');
-    } else if (platform === 'x') {
-      window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(producto.title)}`, '_blank');
-    } else if (platform === 'copy') {
-      navigator.clipboard.writeText(currentUrl);
-      alert('¡Enlace copiado al portapapeles!');
+    const url = SOCIAL_LINKS[platform];
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -224,10 +223,55 @@ export default function ProDetalles({ productos = [] }) {
           <div className="detalle-share">
             <span>Compartir:</span>
             <div className="social-icons">
-              <button type="button" onClick={() => handleShare('linkedin')}>in</button>
-              <button type="button" onClick={() => handleShare('facebook')}>f</button>
-              <button type="button" onClick={() => handleShare('x')}>X</button>
-              <button type="button" onClick={() => handleShare('copy')}>🔗</button>
+              <button
+                type="button"
+                className="share-btn share-linkedin"
+                onClick={() => handleShare('linkedin')}
+                aria-label="LinkedIn de Corporación Sealers"
+                title="LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm4.3 6.5H6.1V18h2.2V9.5zM7.2 5.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM18 13.1c0-2.5-1.3-3.8-3.2-3.8-1.5 0-2.2.8-2.5 1.4V9.5h-2.2V18h2.2v-4.7c0-.7.2-1.1.4-1.4.3-.4.8-.7 1.4-.7 1.1 0 1.7.7 1.7 2V18H18v-4.9z" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className="share-btn share-facebook"
+                onClick={() => handleShare('facebook')}
+                aria-label="Facebook de Corporación Sealers"
+                title="Facebook"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm2.3 6.8h-1.4c-.5 0-.7.2-.7.7v1.1h2.1l-.2 2h-1.9V18h-2.2v-4.7H8.5v-2h1.2V9.2c0-1.6 1-2.6 2.7-2.6.8 0 1.5.1 1.9.2v2z" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className="share-btn share-x"
+                onClick={() => handleShare('x')}
+                aria-label="X de Corporación Sealers"
+                title="X"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3.4 4.2 3.7 5-3.8 4.6h1.6l2.9-3.6 2.4 3.6h3l-3.9-5.3 3.6-4.3h-1.6l-2.7 3.3-2.2-3.3H7.4zm2.1 1.2h1.2l4.8 6.4h-1.2L9.5 8.4z" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className="share-btn share-copy"
+                onClick={() => handleShare('instagram')}
+                aria-label="Instagram de Corporación Sealers"
+                title="Instagram"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="4" />
+                  <circle cx="12" cy="12" r="3.5" />
+                  <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>

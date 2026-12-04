@@ -1,20 +1,20 @@
-/* Contenedor principal del Hero con tu imagen section1.png */
+/* Contenedor principal del Hero */
 .hero-section {
   width: 100%;
   height: 100vh;         /* Fuerza a ocupar el 100% de la altura del navegador */
   height: 100dvh;        /* Soporte preciso para navegadores móviles sin barra de dirección */
   min-height: 500px;     /* Evita que se colapse en pantallas de altura extremadamente pequeña */
-  background-image: url('../../assets/images/inicio.png');
+  background-color: #031b2f;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  
+
   display: flex;
-  align-items: center; /* Centra el contenido verticalmente */
+  align-items: center;   /* Centra el contenido verticalmente */
   justify-content: center;
   position: relative;
 
-  padding-top: 0px; 
+  padding-top: 0px;
   box-sizing: border-box;
 }
 
@@ -22,176 +22,109 @@
 .hero-content {
   max-width: 1200px;
   width: 70%;
-  margin: 0;            /* Quitamos el 'auto' para que no se centre */
+  margin: 0;             /* Alineado a la izquierda en escritorio */
   padding: 0 20px;
   text-align: left;
 }
 
-/* El título principal corregido */
+/* El título principal */
 .hero-title {
   color: #ffffff;
   font-family: sans-serif;
-  font-size: 56px;      
+  font-size: 56px;
   font-weight: 800;
-  line-height: 1.1;     
-  margin-bottom: 15px;  
-  letter-spacing: -1.5px; 
+  line-height: 1.1;
+  margin-bottom: 15px;
+  letter-spacing: -1.5px;
 }
 
-/* LA CLAVE: El fondo rojo ajustado perfectamente a la palabra */
+/* Fondo rojo ajustado perfectamente a la palabra */
 .highlight-red {
-  background-color: #B12028; /* El rojo corporativo exacto */
-  padding: 2px 15px;         /* Colchón pequeño para que sea un rectángulo elegante */
-  display: inline-block;     /* Evita que la caja roja se expanda a lo ancho */
-  border-radius: 4px;        /* Un leve toque redondeado si lo requiere */
+  background-color: #B12028; /* Rojo corporativo */
+  color: #ffffff;
+  padding: 2px 15px;
+  display: inline-block;
+  border-radius: 4px;
 }
 
-/* Subtítulo más fino y espaciado */
+/* Fondo verde para el slide de sostenibilidad */
+.highlight-green {
+  background-color: #1e6b34;
+  color: #ffffff;
+  padding: 2px 15px;
+  display: inline-block;
+  border-radius: 4px;
+}
+
+/* Subtítulo */
 .hero-subtitle {
   color: #ffffff;
   font-family: sans-serif;
-  font-size: 18px;      
+  font-size: 18px;
   font-weight: 400;
   letter-spacing: 0.5px;
-  margin-bottom: 30px;  
-  max-width: 500px;     
+  margin-bottom: 30px;
+  max-width: 500px;
   line-height: 1.5;
 }
 
-/* Botón Rojo */
+/* Botón */
 .hero-button {
   background-color: #B12028;
   color: #ffffff;
   border: none;
-  padding: 16px 32px;   
-  font-size: 16px;      
+  padding: 16px 32px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   border-radius: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .hero-button:hover {
-  background-color: #B12028;
+  opacity: 0.92;
+  transform: translateY(-2px);
 }
 
 /* ==========================================
-   AJUSTE CENTRADO PARA IPHONE 14 PRO Y MÓVILES
+   FLECHAS DE NAVEGACIÓN A LOS EXTREMOS
    ========================================== */
-
-@media (max-width: 768px) {
-  .hero-section {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 550px;
-    padding-top: 40px;
-  }
-
-  .hero-content {
-    width: 100%;
-    max-width: 100%;
-    margin: 0 auto;
-    text-align: center;
-    padding: 0 15px;
-  }
-
-  .hero-title {
-    font-size: 32px;
-    line-height: 1.25;
-    letter-spacing: -0.5px;
-    margin-bottom: 20px;
-  }
-
-  .highlight-red {
-    padding: 2px 10px;
-    margin-top: 5px;
-  }
-
-  .hero-subtitle {
-    font-size: 14px;
-    margin: 0 auto 25px auto;
-    max-width: 320px;
-  }
-
-  .hero-button {/* Contenedor principal del Hero con tu imagen section1.png */
-.hero-section {
-  width: 100%;
-  height: 100vh;         /* Fuerza a ocupar el 100% de la altura del navegador */
-  height: 100dvh;        /* Soporte preciso para navegadores móviles sin barra de dirección */
-  min-height: 500px;     /* Evita que se colapse en pantallas de altura extremadamente pequeña */
-  background-image: url('../../assets/images/inicio.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background-color: rgba(3, 27, 47, 0.6);
+  color: #ffffff;
+  font-size: 28px;
+  line-height: 1;
   display: flex;
-  align-items: center; /* Centra el contenido verticalmente */
+  align-items: center;
   justify-content: center;
-  position: relative;
-
-  padding-top: 0px; 
-  box-sizing: border-box;
-}
-
-/* Contenedor del texto alineado a la izquierda con la misma grilla del Header (1200px) */
-.hero-content {
-  max-width: 1200px;
-  width: 70%;
-  margin: 0;            /* Quitamos el 'auto' para que no se centre */
-  padding: 0 20px;
-  text-align: left;
-}
-
-/* El título principal corregido */
-.hero-title {
-  color: #ffffff;
-  font-family: sans-serif;
-  font-size: 56px;      
-  font-weight: 800;
-  line-height: 1.1;     
-  margin-bottom: 15px;  
-  letter-spacing: -1.5px; 
-}
-
-/* LA CLAVE: El fondo rojo ajustado perfectamente a la palabra */
-.highlight-red {
-  background-color: #B12028; /* El rojo corporativo exacto */
-  padding: 2px 15px;         /* Colchón pequeño para que sea un rectángulo elegante */
-  display: inline-block;     /* Evita que la caja roja se expanda a lo ancho */
-  border-radius: 4px;        /* Un leve toque redondeado si lo requiere */
-}
-
-/* Subtítulo más fino y espaciado */
-.hero-subtitle {
-  color: #ffffff;
-  font-family: sans-serif;
-  font-size: 18px;      
-  font-weight: 400;
-  letter-spacing: 0.5px;
-  margin-bottom: 30px;  
-  max-width: 500px;     
-  line-height: 1.5;
-}
-
-/* Botón Rojo */
-.hero-button {
-  background-color: #B12028;
-  color: #ffffff;
-  border: none;
-  padding: 16px 32px;   
-  font-size: 16px;      
-  font-weight: 700;
   cursor: pointer;
-  border-radius: 4px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-.hero-button:hover {
-  background-color: #B12028;
+.slider-arrow:hover {
+  background-color: #00416B;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.slider-arrow-left {
+  left: 24px;
+}
+
+.slider-arrow-right {
+  right: 24px;
 }
 
 /* ==========================================
    AJUSTE CENTRADO PARA MÓVILES
    ========================================== */
-
 @media (max-width: 768px) {
   .hero-section {
     height: 100vh;
@@ -215,7 +148,8 @@
     margin-bottom: 20px;
   }
 
-  .highlight-red {
+  .highlight-red,
+  .highlight-green {
     padding: 2px 10px;
     margin-top: 5px;
   }
@@ -234,12 +168,18 @@
     margin: 0 auto;
     display: block;
   }
-}
-    width: 100%;
-    max-width: 290px;
-    padding: 14px 20px;
-    font-size: 14px;
-    margin: 0 auto;
-    display: block;
+
+  .slider-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+  }
+
+  .slider-arrow-left {
+    left: 10px;
+  }
+
+  .slider-arrow-right {
+    right: 10px;
   }
 }

@@ -2,11 +2,7 @@ import React from 'react';
 import '../styles/WhatsAppButton.css'; // O el nombre de tu archivo CSS
 
 function WhatsAppButton() {
-  // Configura aquí el número real de la empresa
-  const phoneNumber = "51998338030"; 
-  const message = "Hola, me gustaría recibir más información.";
-  
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = "https://wa.link/ykbrjd";
 
   return (
     <a 

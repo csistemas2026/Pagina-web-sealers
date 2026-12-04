@@ -6,19 +6,20 @@
 .detalle-page-container {
   width: 100%;
   min-height: 100vh;
-  height: auto;     
+  height: auto;
   display: flex;
   flex-direction: column;
   background-color: #FFFFFF;
-  padding: 0 0 1px 0; 
+  padding: 0 0 1px 0;
   font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
 }
 
 /* --- BOTÓN DE RETROCESO CORREGIDO --- */
 .detalle-back-container {
   width: 100%;
   max-width: 1450px;
-  margin: 25px auto -15px auto; 
+  margin: 25px auto -15px auto;
   padding: 0 40px;
   display: flex;
   justify-content: flex-start;
@@ -62,22 +63,25 @@
 
 /* --- CONTENEDOR DE 2 COLUMNAS --- */
 .detalle-content-wrapper {
+  width: 100%;
   max-width: 1450px;
   margin: 50px auto;
   padding: 0 40px;
   display: flex;
   gap: 60px;
-  align-items: center; 
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
 }
 
 /* --- COLUMNA IZQUIERDA: IMAGEN BLANCA --- */
 .detalle-image-section {
-  flex: 0 0 650px;
-  max-width: 650px;
+  flex: 0 0 580px;
+  max-width: 580px;
   width: 100%;
   position: sticky;
   top: 40px;
+  box-sizing: border-box;
 }
 
 .detalle-main-img-box {
@@ -88,7 +92,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden; 
+  overflow: hidden;
 }
 
 .detalle-main-img-box img {
@@ -127,9 +131,11 @@
 
 /* --- COLUMNA DERECHA: INFORMACIÓN --- */
 .detalle-info-section {
-  flex: 1.3;
+  flex: 1;
   text-align: center;
   width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .detalle-category {
@@ -170,6 +176,7 @@
   gap: 14px;
   margin-bottom: 25px;
   width: 100%;
+  box-sizing: border-box;
 }
 
 .spec-row {
@@ -208,78 +215,113 @@
   flex: 1;
   display: flex;
   align-items: center;
-  text-align: left; /* Alinea todo el texto hacia la izquierda de forma ordenada */
-  justify-content: flex-start; /* Evita que los elementos se centren horizontalmente */
+  text-align: left;
+  justify-content: flex-start;
   white-space: pre-line;
   box-sizing: border-box;
 }
 
-/* --- COMPARTIR --- */
+/* --- COMPARTIR (ALINEADO A LA IZQUIERDA DEBAJO DE LA TABLA) --- */
 .detalle-share {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
+  justify-content: flex-start;
+  gap: 14px;
   color: #666;
   font-size: 0.96rem;
-  margin-top: 20px;
+  margin-top: 14px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .social-icons {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 6px;
 }
 
-.social-icons button {
-  background: none;
+.social-icons .share-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
   border: none;
+  background-color: #a8a8a8;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  font-weight: bold;
-  color: #666;
-  font-size: 1.08rem;
-  transition: color 0.2s;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.social-icons button:hover {
-  color: #0b2545;
+.social-icons .share-btn svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.social-icons .share-linkedin,
+.social-icons .share-x {
+  border-radius: 5px;
+}
+
+.social-icons .share-facebook {
+  border-radius: 50%;
+}
+
+.social-icons .share-copy {
+  border-radius: 8px;
+}
+
+.social-icons .share-btn:hover {
+  background-color: #8c8c8c;
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   BARRA INFERIOR DE ACCIONES (3 BLOQUES INDEPENDIENTES)
+   BARRA INFERIOR DE ACCIONES
    ========================================================================== */
 
 .detalle-footer-bar-container {
+  width: 100%;
   max-width: 1450px;
   margin: 60px auto 0 auto;
   padding: 0 40px;
   display: flex;
-  gap: 20px;
-  align-items: center;
+  gap: 28px;
+  align-items: stretch;
   justify-content: space-between;
   box-sizing: border-box;
 }
 
 /* BLOQUE 1: TARJETA DE BENEFICIOS GRIS */
 .benefits-card-block {
-  flex: 1;
+  flex: 0 1 660px;
+  max-width: 660px;
+  min-width: 0;
   background-color: #7b7f83;
   border-radius: 8px;
-  padding: 18px 30px;
+  padding: 18px 24px;
+  min-height: 82px;
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: flex-start;
+  gap: 18px;
   color: #ffffff;
+  box-sizing: border-box;
 }
 
 .benefit-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
 }
 
 .benefit-icon {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   color: #ffffff;
   flex-shrink: 0;
 }
@@ -287,9 +329,11 @@
 .benefit-text {
   display: flex;
   flex-direction: column;
-  font-size: 0.9rem;
+  gap: 2px;
+  font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.25;
+  text-align: left;
 }
 
 /* BLOQUE 2: BOTÓN VERDE DE COTIZACIÓN */
@@ -298,16 +342,18 @@
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  padding: 14px 28px;
-  font-size: 1.02rem;
+  padding: 16px 20px;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   transition: background-color 0.2s, transform 0.2s;
-  height: 72px;
+  min-height: 82px;
   font-family: 'Poppins', sans-serif;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .btn-cotizar-card:hover {
@@ -316,8 +362,8 @@
 }
 
 .btn-icon-circle {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   background-color: #ffffff;
   border-radius: 50%;
   display: flex;
@@ -327,8 +373,8 @@
 }
 
 .btn-icon-circle svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 /* BLOQUE 3: BOTÓN ROJO DE FICHA TÉCNICA */
@@ -337,16 +383,18 @@
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  padding: 14px 28px;
-  font-size: 1.02rem;
+  padding: 16px 20px;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   transition: background-color 0.2s, transform 0.2s;
-  height: 72px;
+  min-height: 82px;
   font-family: 'Poppins', sans-serif;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .btn-ficha-card:hover {
@@ -355,8 +403,8 @@
 }
 
 .btn-icon-rounded {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   background-color: #ffffff;
   border-radius: 6px;
   display: flex;
@@ -366,24 +414,26 @@
 }
 
 .btn-icon-rounded svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 /* ==========================================================================
-   SECCIÓN RECOMENDADOS (DISEÑO MEJORADO Y FONDO BLANCO PURO)
+   SECCIÓN RECOMENDADOS
    ========================================================================== */
 
 .recomendados-section {
-  padding: 60px 20px 40px 20px;
+  padding: 55px 40px 40px 46px;
   background-color: #ffffff;
   width: 100%;
   box-sizing: border-box;
 }
 
 .recomendados-container {
-  max-width: 1450px;
+  width: 100%;
+  max-width: 1380px;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .recomendados-titulo {
@@ -407,10 +457,10 @@
 }
 
 .recomendados-grid {
-  display: flex;
-  gap: 22px;
-  justify-content: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  justify-items: stretch;
   width: 100%;
   box-sizing: border-box;
 }
@@ -419,10 +469,10 @@
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
   border-radius: 14px;
-  padding: 16px;
-  flex: 0 1 240px;
-  max-width: 260px;
-  min-width: 210px;
+  padding: 14px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   text-align: center;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
   cursor: pointer;
@@ -444,12 +494,12 @@
 
 .recomendado-img-box {
   width: 100%;
-  height: 180px;
+  height: 160px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 12px;
-  background-color: #ffffff; /* Fondo blanco puro garantizado */
+  margin-bottom: 10px;
+  background-color: #ffffff;
   border-radius: 8px;
   overflow: hidden;
   position: relative;
@@ -469,14 +519,14 @@
 .recomendado-sub {
   display: block;
   color: #64748b;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
 
 .recomendado-nombre {
   color: #00416B;
-  font-size: 1.02rem;
+  font-size: 0.96rem;
   font-weight: bold;
   margin: 0;
 }
@@ -485,25 +535,52 @@
    RESPONSIVO (TABLETS Y MÓVILES)
    ========================================================================== */
 
+@media (max-width: 1200px) {
+  .benefits-card-block {
+    flex: 0 1 540px;
+    max-width: 540px;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+
+  .recomendados-section {
+    padding: 50px 30px 40px 30px;
+  }
+
+  .recomendados-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1100px) {
   .detalle-footer-bar-container {
     flex-direction: column;
+    align-items: stretch;
     gap: 15px;
     padding: 0 20px;
   }
 
   .benefits-card-block {
+    flex: none;
+    max-width: 100%;
     width: 100%;
     flex-direction: column;
-    gap: 15px;
-    padding: 20px;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 24px;
+    min-height: auto;
   }
 
-  .btn-cotizar-card, 
+  .btn-cotizar-card,
   .btn-ficha-card {
     width: 100%;
     justify-content: center;
-    height: 55px;
+    height: 58px;
+    min-height: 58px;
+  }
+
+  .recomendados-section {
+    padding: 45px 20px 35px 20px;
   }
 }
 
@@ -518,7 +595,7 @@
   .detalle-image-section {
     flex: 1 1 100%;
     max-width: 100%;
-    position: static; 
+    position: static;
   }
 
   .spec-row {
@@ -535,14 +612,8 @@
   }
 
   .recomendados-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-  }
-
-  .recomendado-card {
-    flex: unset;
-    max-width: 100%;
   }
 }
 

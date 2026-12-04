@@ -24,7 +24,7 @@ function Section8() {
 
           {/* Enlace de WhatsApp "Estamos listos para ayudarte" */}
           <a 
-            href="https://wa.me/51998338030?text=Hola,%20deseo%20recibir%20asesoría%20profesional" 
+            href="https://wa.link/1skgln" 
             className="advisor-float-btn"
             target="_blank"
             rel="noopener noreferrer"

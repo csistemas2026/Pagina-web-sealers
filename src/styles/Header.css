@@ -13,22 +13,7 @@
 }
 
 /* ==========================================================================
-   AGREGADO: EFECTO DE RESPIRACIÓN AUTOMÁTICO PARA EL LOGO BLANCO
-   ========================================================================== */
-@keyframes breathingLogo {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.04);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-/* ==========================================================================
-   AGREGADO: ESTADO SCROLLED (FIJO Y OCULTAR LOGO)
+   ESTADO SCROLLED (FIJO Y REDUCCIÓN SUAVE DEL LOGO)
    ========================================================================== */
 .site-header.scrolled {
   position: fixed;
@@ -38,14 +23,18 @@
 }
 
 .site-header.scrolled .logo-box {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-20px);
-  animation: none; /* Desactiva la respiración al ocultarse en scroll */
+  width: 170px;
+  height: 150px;
+  padding: 10px;
+  border-bottom-left-radius: 35px;
+  border-bottom-right-radius: 35px;
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
 }
 
 .site-header.scrolled .header-right-content {
-  padding-left: 0 !important;
+  padding-left: 75px !important;
 }
 
 @keyframes slideDownHeader {
@@ -66,7 +55,7 @@
   height: 120px;
 }
 
-/* Caja blanca del Logo flotando a la izquierda con efecto de respiración */
+/* Caja blanca del Logo flotando a la izquierda */
 .logo-box {
   position: absolute;
   left: -110px;
@@ -80,8 +69,7 @@
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
   z-index: 10;
   box-sizing: border-box;
-  transition: all 0.2s ease;
-  animation: breathingLogo 3s ease-in-out infinite; /* Aplicación del efecto */
+  transition: width 0.25s ease, height 0.25s ease, padding 0.25s ease, border-radius 0.25s ease, transform 0.25s ease;
 }
 
 .site-logo {
@@ -133,10 +121,12 @@
   line-height: 1;
 }
 
-.info-item span,
-.info-item a,
-.top-link {
+.site-header .info-item span,
+.site-header .info-item a,
+.site-header .info-item a[href^="mailto:"],
+.site-header .top-link {
   color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
   text-decoration: none;
   white-space: nowrap;
   display: inline-block;
@@ -329,7 +319,9 @@
   color: #B12028 !important;
 }
 
-.menu-toggle {
+.menu-toggle,
+.mobile-header-actions,
+.mobile-home-link {
   display: none;
 }
 
@@ -350,16 +342,33 @@
 }
 
 @media (max-width: 992px) {
-  .site-header {
+  .site-header,
+  .site-header.scrolled {
     background: #031b2f !important;
-    position: relative;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100vw;
+    z-index: 200;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    overflow-x: clip;
+    animation: none;
   }
 
-  .logo-box {
+  .site-header + * {
+    margin-top: 60px !important;
+  }
+
+  .logo-box,
+  .site-header.scrolled .logo-box {
     display: none !important;
   }
 
   .header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     height: 60px;
     background: #031b2f;
   }
@@ -368,9 +377,9 @@
     display: flex !important;
     align-items: center;
     justify-content: center;
-    position: absolute;
-    top: 10px;
-    left: 15px;
+    position: relative;
+    top: 0;
+    left: 0;
     right: auto;
     z-index: 9999;
     width: 40px;
@@ -390,16 +399,47 @@
     border-color: #B12028;
   }
 
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 9999;
+  }
+
+  .mobile-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobile-lang-btn .flag-icon {
+    transform: none !important;
+    width: 22px;
+    height: 15px;
+  }
+
   .top-info-bar {
     display: none !important;
   }
 
-  .header-right-content {
-    display: none; 
+  .header-right-content,
+  .site-header.scrolled .header-right-content {
+    display: none !important;
     position: absolute;
     top: 60px;
     left: 0;
     width: 100%;
+    padding-left: 0 !important;
     background: #00416B;
     flex-direction: column;
     padding: 0;
@@ -410,7 +450,8 @@
     overflow: hidden;
   }
 
-  .header-right-content.active {
+  .header-right-content.active,
+  .site-header.scrolled .header-right-content.active {
     display: flex !important;
     animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
@@ -423,6 +464,11 @@
     margin: 0;
     padding: 0;
     width: 100%;
+  }
+
+  .mobile-home-link {
+    display: flex !important;
+    grid-column: 1 / -1;
   }
 
   .dropdown-level-1,
@@ -461,13 +507,14 @@
     animation: fadeInUp 0.3s ease forwards;
   }
 
-  .header-right-content.active .navigation-menu > a:nth-child(1) { animation-delay: 0.08s; }
-  .header-right-content.active .nav-dropdown-wrapper { animation-delay: 0.12s; }
-  .header-right-content.active .navigation-menu > a:nth-child(3) { animation-delay: 0.16s; }
-  .header-right-content.active .navigation-menu > a:nth-child(4) { animation-delay: 0.20s; }
-  .header-right-content.active .navigation-menu > a:nth-child(5) { animation-delay: 0.24s; }
-  .header-right-content.active .navigation-menu > a:nth-child(6) { animation-delay: 0.28s; }
-  .header-right-content.active .navigation-menu > a:nth-child(7) { animation-delay: 0.32s; }
+  .header-right-content.active .navigation-menu > a:nth-child(1) { animation-delay: 0.06s; }
+  .header-right-content.active .navigation-menu > a:nth-child(2) { animation-delay: 0.10s; }
+  .header-right-content.active .nav-dropdown-wrapper { animation-delay: 0.14s; }
+  .header-right-content.active .navigation-menu > a:nth-child(4) { animation-delay: 0.18s; }
+  .header-right-content.active .navigation-menu > a:nth-child(5) { animation-delay: 0.22s; }
+  .header-right-content.active .navigation-menu > a:nth-child(6) { animation-delay: 0.26s; }
+  .header-right-content.active .navigation-menu > a:nth-child(7) { animation-delay: 0.30s; }
+  .header-right-content.active .navigation-menu > a:nth-child(8) { animation-delay: 0.34s; }
 
   .navigation-menu > a:nth-child(2n),
   .nav-dropdown-wrapper:nth-child(2n) {
